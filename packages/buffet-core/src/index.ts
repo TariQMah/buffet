@@ -4,6 +4,8 @@
  */
 
 
+
+
 export {
   loadRemoteApp,
   SHARE_SCOPE_KEY,
@@ -19,7 +21,7 @@ export { HealthCheck } from "./monitoring/health-check"
 export {
   RemoteLoadError,
   REMOTE_ERROR_EVENT,
-  REMOTE_ERROR_STORAGE_KEY,
+  reportRemoteError,
   onRemoteError,
   sendRemoteErrors,
 } from "./monitoring/remote-errors"
@@ -32,6 +34,8 @@ export type {
 export { PerformanceMonitor } from "./monitoring/performance-monitor"
 
 
+
+
 export type {
   RemoteAppConfig,
   BuffetConfig,
@@ -41,4 +45,6 @@ export type {
   HealthStatus,
   RemoteAppMetadata,
 } from "./types"
+
+
 
