@@ -3,6 +3,7 @@
  * Core framework for Buffet microfront-end architecture
  */
 
+
 export {
   loadRemoteApp,
   SHARE_SCOPE_KEY,
@@ -17,6 +18,8 @@ export { RemoteAppBoundary } from "./components/remote-app-boundary"
 export { HealthCheck } from "./monitoring/health-check"
 export {
   RemoteLoadError,
+  REMOTE_ERROR_EVENT,
+  REMOTE_ERROR_STORAGE_KEY,
   onRemoteError,
   sendRemoteErrors,
 } from "./monitoring/remote-errors"
@@ -28,6 +31,7 @@ export type {
 } from "./monitoring/remote-errors"
 export { PerformanceMonitor } from "./monitoring/performance-monitor"
 
+
 export type {
   RemoteAppConfig,
   BuffetConfig,
@@ -36,5 +40,5 @@ export type {
   AuthConfig,
   HealthStatus,
   RemoteAppMetadata,
-  LoadRemoteOptions,
 } from "./types"
+
