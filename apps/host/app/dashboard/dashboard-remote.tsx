@@ -1,12 +1,10 @@
 "use client"
 
-
 import { AppShell } from "@buffet/shared-ui"
 import { HealthCheck, PerformanceMonitor, loadRemoteApp, useAuth } from "@buffet/core"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import config from "@/buffet.config"
-
 
 // The dashboard isn't part of this app's build. It's its own app (apps/dashboard),
 // deployed on its own and fetched from config.remotes.dashboard.url when this page opens.
@@ -14,24 +12,20 @@ import config from "@/buffet.config"
 // moves between /dashboard and the pages under it, so the remote loads once.
 const Dashboard = loadRemoteApp(config.remotes.dashboard)
 
-
 export function DashboardRemote() {
   const { isAuthenticated, isLoading } = useAuth()
   const router = useRouter()
   const [remotes, setRemotes] = useState<string[]>([])
 
-
   useEffect(() => {
     setRemotes([window.location.origin])
   }, [])
-
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       router.push("/login")
     }
   }, [isAuthenticated, isLoading, router])
-
 
   if (isLoading) {
     return (
@@ -43,11 +37,9 @@ export function DashboardRemote() {
     )
   }
 
-
   if (!isAuthenticated) {
     return null
   }
-
 
   return (
     <AppShell>
